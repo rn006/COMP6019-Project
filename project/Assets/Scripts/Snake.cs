@@ -25,8 +25,6 @@ public class Snake : MonoBehaviour
     int damage = 15;
     int poison = 5;
 
-    float death = 2f;
-
     private void Awake()
     {
         player = GameObject.FindGameObjectWithTag("Player").transform;
@@ -99,10 +97,7 @@ public class Snake : MonoBehaviour
             float distance = Vector3.Distance(transform.position, player.position);
             if (distance <= attackRange)
             {
-                // Deal initial damage
                 player.GetComponent<PlayerMovement>().Hit(damage);
-
-                // Poison the player
                 player.GetComponent<PlayerMovement>().Poison(poison);
             }
 
