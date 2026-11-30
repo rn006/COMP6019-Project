@@ -75,7 +75,7 @@ public class Snake : MonoBehaviour
             yield return new WaitForSeconds(3f);
             if (!player)
             {
-                yield break;
+                break;
             }
 
             animator.SetTrigger("Attack");
@@ -93,7 +93,7 @@ public class Snake : MonoBehaviour
             nav.speed = runSpeed;
             if (!player)
             {
-                yield break;
+                break;
             }
 
             float distance = Vector3.Distance(transform.position, player.position);
