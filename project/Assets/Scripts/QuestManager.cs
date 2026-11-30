@@ -56,7 +56,7 @@ public class QuestManager : MonoBehaviour
         {
             GameObject button = Instantiate(questButton, challengeContent);
             button.GetComponentInChildren<TMP_Text>().text = quest.title;
-            button.GetComponent<Button>().onClick.AddListener(() => ShowQuest(quest));
+            button.GetComponent<Button>().onClick.AddListener(() => ShowChallenge(quest));
         }
     }
 
