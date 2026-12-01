@@ -28,13 +28,15 @@ public class QuestManager : MonoBehaviour
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        storyQuests.Add(new Quest("Test", "svdkb djbflkjsbd sdjbkfbl",5));
-        storyQuests.Add(new Quest("Test2", "svdkb djbflkjsbd sdjbkfbl", 10));
-        storyQuests.Add(new Quest("Test3", "svdkb djbflkjsbd sdjbkfbl", 50));
+        storyQuests.Add(new Quest("The Beginning", "Kill all the fish.",5));
+        storyQuests.Add(new Quest("Get Out of My Swamp!", "Slay the squids to clear this level.", 10));
+        storyQuests.Add(new Quest("Getting Closer", "Eliminate every creature in this level to move on.", 50));
+        storyQuests.Add(new Quest("Means to an End", "Terminate the last living beings on this planet.", 50));
+        storyQuests.Add(new Quest("Take What's Yours", "Face the Dragon.", 50));
 
-        challenges.Add(new Quest("Test4", "sgfd fhsdh treh4ht", 5));
-        challenges.Add(new Quest("Test5", "sgfd fhsdh treh4ht", 10));
-        challenges.Add(new Quest("Test6", "sgfd fhsdh treh4ht", 50));
+        challenges.Add(new Quest("First Blood", "Kill your first enemy.", 5));
+        challenges.Add(new Quest("Chop Chop", "Kill 3 enemies within 5 seconds.", 10));
+        challenges.Add(new Quest("Untouchable", "Clear a level without taking any damage.", 50));
 
         DisplayQuests();
         DisplayChallenges();

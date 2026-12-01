@@ -2,17 +2,13 @@ using System.Collections;
 using UnityEngine;
 using UnityEngine.AI;
 
-
 public class Snake : MonoBehaviour
 {
     Transform player;
     NavMeshAgent nav;
     public Animator animator;
-    public CoinDropper coinDropper;
 
     int hp = 100;
-    int coinsDropped = 5;
-
     bool canBeHit = true;
     bool aggravated = false;
     bool attacking = false;
@@ -115,11 +111,10 @@ public class Snake : MonoBehaviour
             //Remove _damage value from hp
             hp -= _damage;
 
-            GameObject[] snakes = GameObject.FindGameObjectsWithTag("Snake");
-
-            foreach (GameObject snake in snakes)
+            Snake[] snakes = FindObjectsByType<Snake>(FindObjectsSortMode.None);
+            foreach (Snake snake in snakes)
             {
-                snake.GetComponent<Snake>().Aggravate();
+                snake.Aggravate();
             }
 
             //If hp is less than 1
@@ -132,9 +127,6 @@ public class Snake : MonoBehaviour
                 animator.ResetTrigger("Attack");
 
                 animator.SetTrigger("Dead");
-
-                //Drop coins
-                coinDropper.DropCoins(coinsDropped);
 
                 //Add to quest if needed
 
