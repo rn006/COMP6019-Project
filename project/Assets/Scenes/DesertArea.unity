@@ -305,6 +305,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   animator: {fileID: 64273696}
+  challengeTracker: {fileID: 0}
+  questTracker: {fileID: 0}
 --- !u!95 &64273696 stripped
 Animator:
   m_CorrespondingSourceObject: {fileID: 3701583169001772672, guid: 5b5c678f31981e34f9122b87217da1ac, type: 3}
@@ -439,6 +441,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   animator: {fileID: 72193245}
+  challengeTracker: {fileID: 0}
+  questTracker: {fileID: 0}
 --- !u!1001 &106817431
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -726,6 +730,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   animator: {fileID: 268517218}
+  challengeTracker: {fileID: 0}
+  questTracker: {fileID: 0}
 --- !u!1001 &273027425
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -1247,6 +1253,7 @@ MonoBehaviour:
   noBomb: 3
   bombPrefab: {fileID: 5993750303506983390, guid: 762295be987e30b4abc788023cbb29cd, type: 3}
   currentHealth: 3
+  challengeTracker: {fileID: 0}
   attackDamage: 25
   attackRange: 2
 --- !u!136 &432241836
@@ -1351,6 +1358,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   animator: {fileID: 437629567}
+  challengeTracker: {fileID: 0}
+  questTracker: {fileID: 0}
 --- !u!95 &437629567 stripped
 Animator:
   m_CorrespondingSourceObject: {fileID: 4037510077533070410, guid: 3e395802e961b3b4e8b94053b2cb31cb, type: 3}
@@ -1716,6 +1725,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   animator: {fileID: 750909688}
+  challengeTracker: {fileID: 0}
+  questTracker: {fileID: 0}
 --- !u!1001 &811158458
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -1969,6 +1980,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   animator: {fileID: 940095517}
+  challengeTracker: {fileID: 0}
+  questTracker: {fileID: 0}
 --- !u!1001 &955444983
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -2085,6 +2098,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   animator: {fileID: 973425956}
+  challengeTracker: {fileID: 0}
+  questTracker: {fileID: 0}
 --- !u!95 &973425956 stripped
 Animator:
   m_CorrespondingSourceObject: {fileID: 3701583169001772672, guid: 5b5c678f31981e34f9122b87217da1ac, type: 3}
@@ -3857,6 +3872,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   animator: {fileID: 1827813304}
+  challengeTracker: {fileID: 0}
+  questTracker: {fileID: 0}
 --- !u!1001 &1835910027
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -4306,6 +4323,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   animator: {fileID: 2089790392}
+  challengeTracker: {fileID: 0}
+  questTracker: {fileID: 0}
 --- !u!95 &2089790392 stripped
 Animator:
   m_CorrespondingSourceObject: {fileID: 4037510077533070410, guid: 3e395802e961b3b4e8b94053b2cb31cb, type: 3}
@@ -4401,6 +4420,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   animator: {fileID: 3047188001385897784}
+  challengeTracker: {fileID: 0}
+  questTracker: {fileID: 0}
 --- !u!195 &3849925179125957102
 NavMeshAgent:
   m_ObjectHideFlags: 0
@@ -4478,6 +4499,14 @@ PrefabInstance:
     - target: {fileID: 4952107631704113555, guid: f689cd4752dbf8840bd3943bb5623e0b, type: 3}
       propertyPath: m_TagString
       value: Enemy
+      objectReference: {fileID: 0}
+    - target: {fileID: 6293036680516631908, guid: f689cd4752dbf8840bd3943bb5623e0b, type: 3}
+      propertyPath: questTracker
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 6293036680516631908, guid: f689cd4752dbf8840bd3943bb5623e0b, type: 3}
+      propertyPath: challengeTracker
+      value: 
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -4687,8 +4716,8 @@ SceneRoots:
   m_Roots:
   - {fileID: 1658765710}
   - {fileID: 7877468419585671223}
-  - {fileID: 6393359591884563360}
   - {fileID: 7038818952687140424}
+  - {fileID: 6393359591884563360}
   - {fileID: 1827813302}
   - {fileID: 72193243}
   - {fileID: 940095515}

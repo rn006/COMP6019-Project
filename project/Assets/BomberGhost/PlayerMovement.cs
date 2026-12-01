@@ -117,6 +117,8 @@ public class PlayerMovement : MonoBehaviour
     }
     public void Hit(int _damage)
     {
+        GameManager.instance.challengeTracker.DamageTaken();
+
         // Remove damage from player health
         currentHealth -= _damage;
 

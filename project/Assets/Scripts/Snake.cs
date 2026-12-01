@@ -128,7 +128,10 @@ public class Snake : MonoBehaviour
 
                 animator.SetTrigger("Dead");
 
-                //Add to quest if needed
+                //Add to every animal script
+                GameManager.instance.challengeTracker.EnemyKilled();
+                GameManager.instance.questTracker.EnemyKilled();
+
 
                 //Destroy
                 Destroy(gameObject);

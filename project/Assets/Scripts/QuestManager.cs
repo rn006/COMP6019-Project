@@ -24,6 +24,9 @@ public class QuestManager : MonoBehaviour
     public TMP_Text challengeStatus;
     public TMP_Text challengeReward;
 
+    ChallengeTracker challengeTracker;
+    QuestTracker questTracker;
+
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -38,8 +41,13 @@ public class QuestManager : MonoBehaviour
         challenges.Add(new Quest("Chop Chop", "Kill 3 enemies within 5 seconds.", 10));
         challenges.Add(new Quest("Untouchable", "Clear a level without taking any damage.", 50));
 
+        questTracker = GameManager.instance.questTracker;
+        challengeTracker = GameManager.instance.challengeTracker;
+
         DisplayQuests();
         DisplayChallenges();
+        UpdateChallenges();
+        UpdateQuests();
     }
 
     void DisplayQuests()
@@ -92,10 +100,18 @@ public class QuestManager : MonoBehaviour
             challengeStatus.text = "Incomplete";
         }
     }
-
-    // Update is called once per frame
-    void Update()
+    void UpdateChallenges()
     {
-        
+        challenges[0].completed = challengeTracker.firstBlood;
+        challenges[1].completed = challengeTracker.chopChop;
+        challenges[2].completed = challengeTracker.untouchable;
+    }
+    void UpdateQuests()
+    {
+        storyQuests[0].completed = questTracker.theBeginning;
+        storyQuests[1].completed = questTracker.getOutOfMySwamp;
+        storyQuests[2].completed = questTracker.gettingCloser;
+        storyQuests[3].completed = questTracker.meansToAnEnd;
+        storyQuests[4].completed = questTracker.takeWhatsYours;
     }
 }

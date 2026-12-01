@@ -111,7 +111,9 @@ public class Gecko : MonoBehaviour
                 animator.SetBool("Slowed", false);
                 animator.SetTrigger("Dead");
 
-                //Add to quest if needed
+                //Add to every animal script
+                GameManager.instance.challengeTracker.EnemyKilled();
+                GameManager.instance.questTracker.EnemyKilled();
 
                 //Destroy after death animation
                 Destroy(gameObject, 2f);
