@@ -7,7 +7,6 @@ TagManager:
   - Explosion
   - Fire
   - Enemy
-  - Snake
   layers:
   - Default
   - TransparentFX

@@ -110,25 +110,22 @@ public class PlayerMovement : MonoBehaviour
     {
         if (Input.GetKeyDown(KeyCode.F))
         {
-            // Find all snakes in the scene
-            GameObject[] snakes = GameObject.FindGameObjectsWithTag("Snake");
+            GameObject[] enemies = GameObject.FindGameObjectsWithTag("Enemy");
 
-            foreach (GameObject snake in snakes)
+            foreach (GameObject enemy in enemies)
             {
-                // Calculate distance between player and snake
-                float distance = Vector3.Distance(
-                    transform.position, snake.transform.position);
-
-                // If the snake is within attack range
+                float distance = Vector3.Distance(transform.position, enemy.transform.position);
                 if (distance <= attackRange)
                 {
-                    snake.GetComponent<Snake>().Hit(attackDamage);
+                    enemy.SendMessage("Hit", attackDamage);
                 }
             }
         }
     }
     public void Hit(int _damage)
     {
+        GameManager.instance.challengeTracker.DamageTaken();
+
         // Remove damage from player health
         currentHealth -= _damage;
 
