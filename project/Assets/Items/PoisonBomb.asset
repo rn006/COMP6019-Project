@@ -1,0 +1,17 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 874dd0b862c7a3b469fc168e2333cf78, type: 3}
+  m_Name: PoisonBomb
+  m_EditorClassIdentifier: 
+  itemName: PoisonBomb
+  icon: {fileID: 21300000, guid: 64a3e383c6b417e4292510f85ff6eea4, type: 3}
+  itemPrefab: {fileID: 453528650459760775, guid: e88b061b8b439fb428b1f85d3191cea7, type: 3}

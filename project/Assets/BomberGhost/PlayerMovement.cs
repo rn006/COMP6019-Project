@@ -9,6 +9,9 @@ public class PlayerMovement : MonoBehaviour
     
     Animator anim;
 
+    //for inv
+    private Inventory inventory;
+
     //for bomb
     public int noBomb = 3;
     public GameObject bombPrefab;
@@ -21,6 +24,7 @@ public class PlayerMovement : MonoBehaviour
         // Set up references. 
         playerRigidbody = GetComponent<Rigidbody>();
         anim = GetComponent<Animator>();
+        inventory = FindObjectOfType<Inventory>();
     }
 
 
@@ -85,14 +89,17 @@ public class PlayerMovement : MonoBehaviour
 
     void dropBomb()
     {
-        if (noBomb > 0 && Input.GetKeyUp(KeyCode.Space))
-        { //Drop bomb 
+       if (Input.GetKeyUp(KeyCode.Space) && inventory != null)
+    {
+        //Makes it so the bomb that is dropped will be the one currently in the hotbar
+        GameObject selectedBomb = inventory.UseHotbarBomb();
+        Debug.Log("SPACE PRESSED");
 
-
-            Instantiate(bombPrefab, new Vector3(GetComponent<Transform>().position.x, bombPrefab.transform.position.y, GetComponent<Transform>().position.z), bombPrefab.transform.rotation);
-
-
+        if (selectedBomb != null)
+        {
+            Instantiate(selectedBomb, new Vector3(transform.position.x,selectedBomb.transform.position.y,transform.position.z),selectedBomb.transform.rotation);
         }
+    }
     }
 
     // for testing attack
