@@ -63,9 +63,7 @@ public class GameManager : MonoBehaviour
         if (!levelCleared)
         {
             levelCleared = true;
-
             Debug.Log("Level " + currentLevel + " cleared!");
-
             if (currentLevel == totalLevels)
             {
                 Debug.Log("Game completed!");
