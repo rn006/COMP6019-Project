@@ -2,15 +2,30 @@ using UnityEngine;
 
 public class Deer : MonoBehaviour
 {
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
-    {
-        
-    }
+    int hp = 100;
+    bool canBeHit = true;
 
-    // Update is called once per frame
-    void Update()
+    public void Hit(int _damage)
     {
-        
+        //If we can be hit
+        if (canBeHit)
+        {
+            //Remove _damage value from hp
+            hp -= _damage;
+
+            //If hp is less than 1
+            if (hp < 1)
+            {
+                canBeHit = false;
+
+                //Update quest and challenge trackers
+                GameManager.instance.challengeTracker.EnemyKilled();
+                GameManager.instance.questTracker.EnemyKilled();
+
+                //Destroy
+                Destroy(gameObject, 2f);
+            }
+        }
     }
 }
+

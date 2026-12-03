@@ -80,6 +80,11 @@ public class Inventory : MonoBehaviour
         if (Input.GetKeyDown(KeyCode.E)){
         inventoryPanel.SetActive(!inventoryPanel.activeSelf);
         }
+        // Added to track quest
+        if (inventoryPanel.activeSelf)
+        {
+            GameManager.instance.questTracker.InventoryOpened();
+        }
     }
 
     //Checks if an item is being held down by the mouse, and starts to drag the item

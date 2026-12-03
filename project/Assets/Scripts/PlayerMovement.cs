@@ -14,9 +14,25 @@ public class PlayerMovement : MonoBehaviour
 
     //for bomb
     public int noBomb = 3;
-    public GameObject bombPrefab;
 
     public int currentHealth = 3;
+
+    public static PlayerMovement instance;
+
+    public GameObject playerCamera;
+
+    private void Awake()
+    {
+        //Prevent duplicate players
+        if (instance != null && instance != this)
+        {
+            Destroy(gameObject);
+            return;
+        }
+        instance = this;
+        DontDestroyOnLoad(gameObject);
+        DontDestroyOnLoad(playerCamera);
+    }
 
     // Use this for initialization 
     void Start()

@@ -25,8 +25,6 @@ public class GameManager : MonoBehaviour
         }
 
         instance = this;
-
-        //Keep GameManager when changing scenes
         DontDestroyOnLoad(gameObject);
     }
 
@@ -42,13 +40,22 @@ public class GameManager : MonoBehaviour
 
     void SceneLoaded(Scene scene, LoadSceneMode mode)
     {
-        //Check if the loaded scene is a gameplay level
         for (int i = 0; i < levelScenes.Length; i++)
         {
             if (scene.name == levelScenes[i])
             {
                 currentLevel = i + 1;
                 levelCleared = false;
+
+                GameObject player = GameObject.FindGameObjectWithTag("Player");
+                GameObject spawn = GameObject.FindGameObjectWithTag("SpawnPoint");
+
+                Rigidbody rb = player.GetComponent<Rigidbody>();
+
+                rb.position = spawn.transform.position;
+                rb.rotation = spawn.transform.rotation;
+                rb.linearVelocity = Vector3.zero;
+                rb.angularVelocity = Vector3.zero;
 
                 questTracker.StartLevel(currentLevel);
 

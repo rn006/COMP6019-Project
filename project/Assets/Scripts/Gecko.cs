@@ -115,7 +115,7 @@ public class Gecko : MonoBehaviour
                 GameManager.instance.challengeTracker.EnemyKilled();
                 GameManager.instance.questTracker.EnemyKilled();
 
-                //Destroy after death animation
+                //Destroy 
                 Destroy(gameObject, 2f);
             }
         }

@@ -31,11 +31,11 @@ public class QuestManager : MonoBehaviour
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        storyQuests.Add(new Quest("The Beginning", "Kill all the fish.",5));
-        storyQuests.Add(new Quest("Get Out of My Swamp!", "Slay the squids to clear this level.", 10));
+        storyQuests.Add(new Quest("The Beginning", "Open your inventory for the first time.",5));
+        storyQuests.Add(new Quest("Castaways", "Slay the squids to clear this level.", 10));
         storyQuests.Add(new Quest("Getting Closer", "Eliminate every creature in this level to move on.", 50));
-        storyQuests.Add(new Quest("Means to an End", "Terminate the last living beings on this planet.", 50));
-        storyQuests.Add(new Quest("Take What's Yours", "Face the Dragon.", 50));
+        storyQuests.Add(new Quest("Overkill", "Terminate the last living beings on this planet.", 50));
+        storyQuests.Add(new Quest("The End", "Face the Dragon.", 50));
 
         challenges.Add(new Quest("First Blood", "Kill your first enemy.", 5));
         challenges.Add(new Quest("Chop Chop", "Kill 3 enemies within 5 seconds.", 10));
@@ -109,9 +109,9 @@ public class QuestManager : MonoBehaviour
     void UpdateQuests()
     {
         storyQuests[0].completed = questTracker.theBeginning;
-        storyQuests[1].completed = questTracker.getOutOfMySwamp;
+        storyQuests[1].completed = questTracker.castaways;
         storyQuests[2].completed = questTracker.gettingCloser;
-        storyQuests[3].completed = questTracker.meansToAnEnd;
-        storyQuests[4].completed = questTracker.takeWhatsYours;
+        storyQuests[3].completed = questTracker.overkill;
+        storyQuests[4].completed = questTracker.theEnd;
     }
 }

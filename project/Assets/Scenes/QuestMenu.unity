@@ -1454,8 +1454,8 @@ MonoBehaviour:
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
-    rgba: 4278190080
-  m_fontColor: {r: 0, g: 0, b: 0, a: 1}
+    rgba: 4294967295
+  m_fontColor: {r: 1, g: 1, b: 1, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:
@@ -3940,7 +3940,6 @@ GameObject:
   m_Component:
   - component: {fileID: 2018392802}
   - component: {fileID: 2018392801}
-  - component: {fileID: 2018392800}
   - component: {fileID: 2018392803}
   m_Layer: 0
   m_Name: Main Camera
@@ -3949,14 +3948,6 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!81 &2018392800
-AudioListener:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2018392799}
-  m_Enabled: 1
 --- !u!20 &2018392801
 Camera:
   m_ObjectHideFlags: 0

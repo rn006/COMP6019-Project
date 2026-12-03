@@ -7,10 +7,10 @@ public class QuestTracker : MonoBehaviour
     public int enemiesRemaining;
 
     public bool theBeginning = false;
-    public bool getOutOfMySwamp = false;
+    public bool castaways = false;
     public bool gettingCloser = false;
-    public bool meansToAnEnd = false;
-    public bool takeWhatsYours = false;
+    public bool overkill = false;
+    public bool theEnd = false;
 
     public ChallengeTracker challengeTracker;
 
@@ -19,6 +19,7 @@ public class QuestTracker : MonoBehaviour
         currentLevel = level;
         enemiesRemaining = GameObject.FindGameObjectsWithTag("Enemy").Length;
         challengeTracker.ResetLevel();
+        Debug.Log("Initial enemy count: " + enemiesRemaining);
     }
 
     public void EnemyKilled()
@@ -33,33 +34,36 @@ public class QuestTracker : MonoBehaviour
             }
         }
     }
-
-    public void LevelCleared()
+    public void InventoryOpened()
     {
-        if (currentLevel == 1 && !theBeginning)
+        if (!theBeginning)
         {
             theBeginning = true;
             Debug.Log("Quest completed: The Beginning");
         }
-        else if (currentLevel == 2 && !getOutOfMySwamp)
+    }
+
+    public void LevelCleared()
+    {
+        if (currentLevel == 3 && !castaways)
         {
-            getOutOfMySwamp = true;
-            Debug.Log("Quest completed: Get Out of My Swamp!");
+            castaways = true;
+            Debug.Log("Quest completed: Castaways");
         }
         else if (currentLevel == 3 && !gettingCloser)
         {
             gettingCloser = true;
             Debug.Log("Quest completed: Getting Closer");
         }
-        else if (currentLevel == 4 && !meansToAnEnd)
+        else if (currentLevel == 2 && !overkill)
         {
-            meansToAnEnd = true;
-            Debug.Log("Quest completed: Means to an End");
+            overkill = true;
+            Debug.Log("Quest completed: Overkill");
         }
-        else if (currentLevel == 5 && !takeWhatsYours)
+        else if (currentLevel == 4 && !theEnd)
         {
-            takeWhatsYours = true;
-            Debug.Log("Quest completed: Take What's Yours");
+            theEnd = true;
+            Debug.Log("Quest completed: The End");
         }
         challengeTracker.LevelCleared();
         GameManager.instance.LevelCleared();
